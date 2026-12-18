@@ -1,22 +1,14 @@
 import type { NextConfig } from 'next';
 
-// Bundle analyzer configuration
-const withBundleAnalyzer = require('@next/bundle-analyzer')({
-  enabled: process.env.ANALYZE === 'true',
-});
-
 const nextConfig: NextConfig = {
   reactStrictMode: true,
 
-  // Next.js 15 performance optimizations
   experimental: {
     // Optimize package imports for better tree-shaking
     optimizePackageImports: ['shiki', 'microcms-js-sdk'],
-    // Enable gzipping for smaller bundles
-    gzipSize: true,
   },
 
-  // Image optimization with Next.js 15 improvements
+  // Image optimization
   images: {
     remotePatterns: [
       {
@@ -77,4 +69,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withBundleAnalyzer(nextConfig);
+export default nextConfig;
